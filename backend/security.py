@@ -14,6 +14,9 @@ class SecurityMiddleware:
         headers=dict(scope['headers']); path=scope['path']; method=scope['method']
         async def deny(code, msg, extra=None):
             await JSONResponse({'detail':msg},status_code=code,headers=extra or {})(scope,receive,send)
+        if path == '/healthz' and method in ('GET', 'HEAD'):
+            await JSONResponse({'status': 'ok'})(scope, receive, send)
+            return
         if not self.password: return await deny(503,'Set DEMO_PASSWORD in .env')
         try:
             scheme,encoded=headers.get(b'authorization',b'').split(b' ',1)
