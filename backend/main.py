@@ -1,6 +1,6 @@
-import os, asyncio, time, json
+import os, asyncio, time, json, hashlib
 import httpx
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, Field
 from security import SecurityMiddleware
 from sqlalchemy.ext.asyncio import create_async_engine
@@ -69,6 +69,11 @@ async def knowledge_documents():
 
 @app.post('/api/chat')
 async def chat(q:Query):
+ if q.session_id.startswith('guest:'):
+  raise HTTPException(400,'Reserved session namespace')
+ return await process_chat(q)
+
+async def process_chat(q:Query):
  providers=available()
  if not providers: raise HTTPException(503,'Configure at least one provider key and model in .env')
  if q.mode not in ('fast','ensemble','auto'): raise HTTPException(400,'Invalid mode')
@@ -95,11 +100,16 @@ async def chat(q:Query):
 @app.get('/api/crm/leads')
 async def leads():
  async with engine.connect() as conn:
-  rows=(await conn.execute(text("SELECT l.*, f.status AS followup_status FROM leads l LEFT JOIN followups f USING(session_id) ORDER BY l.updated_at DESC"))).mappings().all()
+  rows=(await conn.execute(text("SELECT l.*, f.status AS followup_status FROM leads l LEFT JOIN followups f USING(session_id) WHERE l.session_id NOT LIKE 'guest:%' ORDER BY l.updated_at DESC"))).mappings().all()
  return {'leads':[dict(r,profile=json.loads(r['profile']) if isinstance(r['profile'],str) else r['profile']) for r in rows]}
 
 @app.get('/api/chat/history/{session_id}')
 async def history(session_id:str):
+ if session_id.startswith('guest:'):
+  raise HTTPException(404,'Unknown session')
+ return await read_history(session_id)
+
+async def read_history(session_id:str):
  async with engine.connect() as conn:
   rows=(await conn.execute(text('SELECT role,content FROM messages WHERE session_id=:s ORDER BY id'),{'s':session_id})).mappings().all()
  return {'messages':[dict(r) for r in rows]}
@@ -115,3 +125,66 @@ async def benchmark_case(index:int):
  if not 0 <= index < len(CASES): raise HTTPException(404,'Unknown case')
  if len(available())<2: raise HTTPException(503,'Configure at least two models')
  return await run_case(index,kb,available(),call)
+
+
+# Guest routes use a server-derived namespace, never a client-supplied DB key.
+def guest_prefix(request: Request):
+    ident = getattr(request.state, 'guest_id', None)
+    if not ident:
+        raise HTTPException(401, 'Guest session required')
+    return 'guest:' + ident + ':'
+
+def guest_session(request: Request, session_id: str):
+    return guest_prefix(request) + hashlib.sha256(session_id.encode()).hexdigest()
+
+@app.post('/api/demo/chat')
+async def guest_chat(q: Query, request: Request):
+    if len(q.message) > 1500:
+        raise HTTPException(400, 'Guest messages are limited to 1500 characters')
+    # Fast mode limits inference fan-out; retrieval and CRM tool calling remain live.
+    return await process_chat(Query(session_id=guest_session(request, q.session_id),
+                                    message=q.message, mode='fast'))
+
+@app.get('/api/demo/chat/history/{session_id}')
+async def guest_history(session_id: str, request: Request):
+    return await read_history(guest_session(request, session_id))
+
+@app.get('/api/demo/crm/leads')
+async def guest_leads(request: Request):
+    prefix = guest_prefix(request)
+    async with engine.connect() as conn:
+        rows = (await conn.execute(text(
+            "SELECT l.*, f.status AS followup_status FROM leads l "
+            "LEFT JOIN followups f USING(session_id) "
+            "WHERE l.session_id LIKE :prefix ORDER BY l.updated_at DESC"
+        ), {'prefix': prefix + '%'})).mappings().all()
+    own = [dict(r, profile=json.loads(r['profile']) if isinstance(r['profile'], str)
+                else r['profile']) for r in rows]
+    sample = [
+        {'session_id':'sample-1','profile':{'company':'Example Retail (sample)','budget':'Exploring options'},
+         'qualification':'Warm','score':60,'followup_status':'Sample follow-up'},
+        {'session_id':'sample-2','profile':{'company':'Example Logistics (sample)','purchase_intent':'Not yet decided'},
+         'qualification':'Cold','score':25,'followup_status':'None'}
+    ]
+    return {'leads': own + sample}
+
+@app.get('/api/demo/knowledge/documents')
+async def guest_documents(request: Request):
+    guest_prefix(request)
+    return await knowledge_documents()
+
+@app.get('/api/demo/knowledge/search')
+async def guest_search_knowledge(q: str, request: Request):
+    guest_prefix(request)
+    if len(q) > 200:
+        raise HTTPException(400, 'Search query too long')
+    return await search_knowledge(q)
+
+@app.get('/api/demo/benchmark/results')
+async def guest_benchmark_results(request: Request):
+    guest_prefix(request)
+    # Optional reviewed, exported benchmark data included in the frontend build.
+    path = Path('/app/web/demo-benchmark.json')
+    if not path.is_file():
+        raise HTTPException(404, 'No saved benchmark results published')
+    return json.loads(path.read_text())
