@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+**/.env
+**/.env.*
+**/*.htpasswd
+**/__pycache__
+**/node_modules
+**/dist
+**/.venv
+**/.embedding-cache
