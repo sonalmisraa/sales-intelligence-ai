@@ -1,0 +1,17 @@
+{
+  "name": "sales-agent-ui",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.0",
+    "typescript": "^5.7.0",
+    "react-markdown": "^9.0.3"
+  }
+}

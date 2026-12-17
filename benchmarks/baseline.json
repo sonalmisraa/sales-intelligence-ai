@@ -1,0 +1,689 @@
+{
+  "metrics": [
+    {
+      "name": "gemini",
+      "passed": 7,
+      "scored": 7,
+      "attempted": 8,
+      "avg": 5335
+    },
+    {
+      "name": "gpt-oss",
+      "passed": 8,
+      "scored": 8,
+      "attempted": 8,
+      "avg": 696
+    },
+    {
+      "name": "qwen",
+      "passed": 8,
+      "scored": 8,
+      "attempted": 8,
+      "avg": 307
+    },
+    {
+      "name": "ensemble",
+      "passed": 7,
+      "scored": 7,
+      "attempted": 8,
+      "avg": 8890
+    }
+  ],
+  "rows": [
+    {
+      "question": "What is the monthly price of Starter CRM?",
+      "patterns": [
+        "\\b49\\b"
+      ],
+      "models": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "answer": "The monthly price of Starter CRM is USD 49 per month (products.md#2).",
+          "latency_ms": 1774,
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 206,
+            "total_tokens": 226
+          },
+          "passed": true
+        },
+        {
+          "provider": "gpt-oss",
+          "model": "openai/gpt-oss-20b",
+          "answer": "The **Starter CRM** costs **USD 49 per month**【2】.",
+          "latency_ms": 535,
+          "usage": {
+            "queue_time": 0.312249097,
+            "prompt_tokens": 260,
+            "prompt_time": 0.017920631,
+            "completion_tokens": 70,
+            "completion_time": 0.072802409,
+            "total_tokens": 330,
+            "total_time": 0.09072304,
+            "completion_tokens_details": {
+              "reasoning_tokens": 44
+            }
+          },
+          "passed": true
+        },
+        {
+          "provider": "qwen",
+          "model": "qwen/qwen3.8-27b",
+          "answer": "The monthly price of Starter CRM is USD 49. [products.md#2]",
+          "latency_ms": 223,
+          "usage": {
+            "queue_time": 0.044273589,
+            "prompt_tokens": 222,
+            "prompt_time": 0.019042906,
+            "completion_tokens": 19,
+            "completion_time": 0.040803103,
+            "total_tokens": 241,
+            "total_time": 0.059846009
+          },
+          "passed": true
+        }
+      ],
+      "ensemble": {
+        "answer": "Based on the provided evidence, the monthly price of Starter CRM is USD 49 per month.",
+        "passed": true,
+        "latency_ms": 8507,
+        "usage": {
+          "completion_tokens": 20,
+          "prompt_tokens": 295,
+          "total_tokens": 315
+        }
+      },
+      "sources": [
+        {
+          "source": "products.md#2",
+          "text": "Starter CRM: USD 49 per month for up to 5 users. Includes contact management, lead tracking and basic reporting. No API integration.",
+          "score": 0.9038
+        },
+        {
+          "source": "products.md#4",
+          "text": "Enterprise CRM: USD 499 per month for up to 100 users. Includes all Growth features plus role-based access, API integrations and priority support.",
+          "score": 0.8445
+        },
+        {
+          "source": "products.md#3",
+          "text": "Growth CRM: USD 199 per month for up to 25 users. Includes contact management, lead tracking, automated workflows, email integration and analytics dashboards.",
+          "score": 0.8435
+        }
+      ]
+    },
+    {
+      "question": "What is the monthly price of Growth CRM?",
+      "patterns": [
+        "\\b199\\b"
+      ],
+      "models": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "answer": "The monthly price of Growth CRM is USD 199 per month [products.md#3].",
+          "latency_ms": 9826,
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 206,
+            "total_tokens": 227
+          },
+          "passed": true
+        },
+        {
+          "provider": "gpt-oss",
+          "model": "openai/gpt-oss-20b",
+          "answer": "The monthly price for Growth CRM is **USD 199 per month** for up to 25 users【3】.",
+          "latency_ms": 370,
+          "usage": {
+            "queue_time": 0.156477552,
+            "prompt_tokens": 260,
+            "prompt_time": 0.012622297,
+            "completion_tokens": 82,
+            "completion_time": 0.084875906,
+            "total_tokens": 342,
+            "total_time": 0.097498203,
+            "completion_tokens_details": {
+              "reasoning_tokens": 48
+            }
+          },
+          "passed": true
+        },
+        {
+          "provider": "qwen",
+          "model": "qwen/qwen3.8-27b",
+          "answer": "The monthly price of Growth CRM is USD 199.\n\nSource: products.md#3",
+          "latency_ms": 235,
+          "usage": {
+            "queue_time": 0.052448221,
+            "prompt_tokens": 222,
+            "prompt_time": 0.025153738,
+            "completion_tokens": 21,
+            "completion_time": 0.04826559,
+            "total_tokens": 243,
+            "total_time": 0.073419328
+          },
+          "passed": true
+        }
+      ],
+      "ensemble": {
+        "answer": "Based on the provided evidence, the monthly price of Growth CRM is USD 199 per month for up to 25 users.",
+        "passed": true,
+        "latency_ms": 17093,
+        "usage": {
+          "completion_tokens": 28,
+          "prompt_tokens": 315,
+          "total_tokens": 343
+        }
+      },
+      "sources": [
+        {
+          "source": "products.md#3",
+          "text": "Growth CRM: USD 199 per month for up to 25 users. Includes contact management, lead tracking, automated workflows, email integration and analytics dashboards.",
+          "score": 0.8723
+        },
+        {
+          "source": "products.md#4",
+          "text": "Enterprise CRM: USD 499 per month for up to 100 users. Includes all Growth features plus role-based access, API integrations and priority support.",
+          "score": 0.8328
+        },
+        {
+          "source": "products.md#2",
+          "text": "Starter CRM: USD 49 per month for up to 5 users. Includes contact management, lead tracking and basic reporting. No API integration.",
+          "score": 0.8193
+        }
+      ]
+    },
+    {
+      "question": "How many users does Enterprise CRM support?",
+      "patterns": [
+        "\\b100\\b"
+      ],
+      "models": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "answer": "Enterprise CRM supports up to 100 users [products.md#4].",
+          "latency_ms": 9733,
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 204,
+            "total_tokens": 221
+          },
+          "passed": true
+        },
+        {
+          "provider": "gpt-oss",
+          "model": "openai/gpt-oss-20b",
+          "answer": "Enterprise CRM supports up to **100 users**【products.md#4】.",
+          "latency_ms": 1355,
+          "usage": {
+            "queue_time": 0.857852825,
+            "prompt_tokens": 258,
+            "prompt_time": 0.067773901,
+            "completion_tokens": 72,
+            "completion_time": 0.0775408,
+            "total_tokens": 330,
+            "total_time": 0.145314701,
+            "completion_tokens_details": {
+              "reasoning_tokens": 46
+            }
+          },
+          "passed": true
+        },
+        {
+          "provider": "qwen",
+          "model": "qwen/qwen3.8-27b",
+          "answer": "The Enterprise CRM supports up to 100 users.\n\nSource: products.md#4",
+          "latency_ms": 233,
+          "usage": {
+            "queue_time": 0.05010618,
+            "prompt_tokens": 220,
+            "prompt_time": 0.021687479,
+            "completion_tokens": 20,
+            "completion_time": 0.059512755,
+            "total_tokens": 240,
+            "total_time": 0.081200234
+          },
+          "passed": true
+        }
+      ],
+      "ensemble": {
+        "answer": "Enterprise CRM supports up to 100 users [products.md#4].",
+        "passed": true,
+        "latency_ms": 10610,
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 295,
+          "total_tokens": 312
+        }
+      },
+      "sources": [
+        {
+          "source": "products.md#4",
+          "text": "Enterprise CRM: USD 499 per month for up to 100 users. Includes all Growth features plus role-based access, API integrations and priority support.",
+          "score": 0.809
+        },
+        {
+          "source": "products.md#3",
+          "text": "Growth CRM: USD 199 per month for up to 25 users. Includes contact management, lead tracking, automated workflows, email integration and analytics dashboards.",
+          "score": 0.7695
+        },
+        {
+          "source": "products.md#2",
+          "text": "Starter CRM: USD 49 per month for up to 5 users. Includes contact management, lead tracking and basic reporting. No API integration.",
+          "score": 0.7519
+        }
+      ]
+    },
+    {
+      "question": "Which plan fits a team of 20 and what is its monthly price?",
+      "patterns": [
+        "growth",
+        "\\b199\\b"
+      ],
+      "models": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "answer": "For a team of 20, the **Growth CRM** plan fits best, as it supports up to 25 users [products.md#3]. \n\nThe monthly price for this plan is **USD 199 per month** [products.md#3].",
+          "latency_ms": 1355,
+          "usage": {
+            "completion_tokens": 58,
+            "prompt_tokens": 212,
+            "total_tokens": 270
+          },
+          "passed": true
+        },
+        {
+          "provider": "gpt-oss",
+          "model": "openai/gpt-oss-20b",
+          "answer": "The **Growth CRM** plan fits a team of 20 users, with a monthly price of **USD 199**.  \n*Evidence:* “Growth CRM: USD 199 per month for up to 25 users”【products.md#3】",
+          "latency_ms": 711,
+          "usage": {
+            "queue_time": 0.280991935,
+            "prompt_tokens": 265,
+            "prompt_time": 0.020245886,
+            "completion_tokens": 231,
+            "completion_time": 0.241515777,
+            "total_tokens": 496,
+            "total_time": 0.261761663,
+            "completion_tokens_details": {
+              "reasoning_tokens": 171
+            }
+          },
+          "passed": true
+        },
+        {
+          "provider": "qwen",
+          "model": "qwen/qwen3.8-27b",
+          "answer": "The **Growth CRM** plan fits a team of 20, as it supports up to 25 users. Its monthly price is **USD 199**.\n\n*Source: products.md#3*",
+          "latency_ms": 275,
+          "usage": {
+            "queue_time": 0.052083072,
+            "prompt_tokens": 228,
+            "prompt_time": 0.023399718,
+            "completion_tokens": 46,
+            "completion_time": 0.090550189,
+            "total_tokens": 274,
+            "total_time": 0.113949907
+          },
+          "passed": true
+        }
+      ],
+      "ensemble": {
+        "answer": "Based on the provided evidence, the **Growth CRM** plan fits a team of 20 because it supports up to 25 users. Its monthly price is **USD 199 per month**.",
+        "passed": true,
+        "latency_ms": 7104,
+        "usage": {
+          "completion_tokens": 42,
+          "prompt_tokens": 426,
+          "total_tokens": 468
+        }
+      },
+      "sources": [
+        {
+          "source": "products.md#3",
+          "text": "Growth CRM: USD 199 per month for up to 25 users. Includes contact management, lead tracking, automated workflows, email integration and analytics dashboards.",
+          "score": 0.6661
+        },
+        {
+          "source": "products.md#2",
+          "text": "Starter CRM: USD 49 per month for up to 5 users. Includes contact management, lead tracking and basic reporting. No API integration.",
+          "score": 0.664
+        },
+        {
+          "source": "products.md#4",
+          "text": "Enterprise CRM: USD 499 per month for up to 100 users. Includes all Growth features plus role-based access, API integrations and priority support.",
+          "score": 0.6377
+        }
+      ]
+    },
+    {
+      "question": "How long is the Starter free trial?",
+      "patterns": [
+        "\\b14\\b"
+      ],
+      "models": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "error": "HTTP 503",
+          "latency_ms": 1373,
+          "passed": null
+        },
+        {
+          "provider": "gpt-oss",
+          "model": "openai/gpt-oss-20b",
+          "answer": "The Starter plan offers a **14‑day free trial**.  \n【5】",
+          "latency_ms": 783,
+          "usage": {
+            "queue_time": 0.252142699,
+            "prompt_tokens": 252,
+            "prompt_time": 0.012569069,
+            "completion_tokens": 115,
+            "completion_time": 0.136068251,
+            "total_tokens": 367,
+            "total_time": 0.14863732,
+            "completion_tokens_details": {
+              "reasoning_tokens": 89
+            }
+          },
+          "passed": true
+        },
+        {
+          "provider": "qwen",
+          "model": "qwen/qwen3.8-27b",
+          "answer": "The Starter plan includes a 14-day trial.\n\n**Source:** products.md#5",
+          "latency_ms": 197,
+          "usage": {
+            "queue_time": 0.044209309,
+            "prompt_tokens": 205,
+            "prompt_time": 0.01527448,
+            "completion_tokens": 20,
+            "completion_time": 0.038270603,
+            "total_tokens": 225,
+            "total_time": 0.053545083
+          },
+          "passed": true
+        }
+      ],
+      "ensemble": {
+        "answer": "The Starter plan offers a **14‑day free trial**【5】.",
+        "passed": true,
+        "latency_ms": 1881,
+        "usage": {
+          "queue_time": 0.281254212,
+          "prompt_tokens": 314,
+          "prompt_time": 0.019039026,
+          "completion_tokens": 100,
+          "completion_time": 0.105202309,
+          "total_tokens": 414,
+          "total_time": 0.124241335,
+          "completion_tokens_details": {
+            "reasoning_tokens": 75
+          }
+        }
+      },
+      "sources": [
+        {
+          "source": "products.md#5",
+          "text": "A 14-day trial is available for Starter and Growth. Enterprise customers can request a product demonstration. No annual discount is specified in this demo catalog.",
+          "score": 0.7411
+        },
+        {
+          "source": "products.md#2",
+          "text": "Starter CRM: USD 49 per month for up to 5 users. Includes contact management, lead tracking and basic reporting. No API integration.",
+          "score": 0.6599
+        },
+        {
+          "source": "products.md#6",
+          "text": "Support: Starter and Growth include email support during business hours. Enterprise includes priority support. No guaranteed response time is specified.",
+          "score": 0.6337
+        }
+      ]
+    },
+    {
+      "question": "Is a 50% annual discount documented?",
+      "patterns": [
+        "not|no|unspecified|cannot|isn.t"
+      ],
+      "models": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "answer": "No annual discount is specified in the demo catalog (products.md#5).",
+          "latency_ms": 5918,
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 205,
+            "total_tokens": 221
+          },
+          "passed": true
+        },
+        {
+          "provider": "gpt-oss",
+          "model": "openai/gpt-oss-20b",
+          "answer": "No annual discount is specified in the catalog. The documentation states: “No annual discount is specified in this demo catalog.”【products.md#5】",
+          "latency_ms": 513,
+          "usage": {
+            "queue_time": 0.247617264,
+            "prompt_tokens": 259,
+            "prompt_time": 0.019574963,
+            "completion_tokens": 115,
+            "completion_time": 0.141747152,
+            "total_tokens": 374,
+            "total_time": 0.161322115,
+            "completion_tokens_details": {
+              "reasoning_tokens": 76
+            }
+          },
+          "passed": true
+        },
+        {
+          "provider": "qwen",
+          "model": "qwen/qwen3.8-27b",
+          "answer": "No, a 50% annual discount is not documented. The evidence states that \"No annual discount is specified in this demo catalog.\"\n\nSource: products.md#5",
+          "latency_ms": 234,
+          "usage": {
+            "queue_time": 0.046164956,
+            "prompt_tokens": 218,
+            "prompt_time": 0.016262774,
+            "completion_tokens": 36,
+            "completion_time": 0.068826062,
+            "total_tokens": 254,
+            "total_time": 0.085088836
+          },
+          "passed": true
+        }
+      ],
+      "ensemble": {
+        "answer": null,
+        "passed": null,
+        "latency_ms": 7456,
+        "error": "Fusion unavailable; not scored"
+      },
+      "sources": [
+        {
+          "source": "products.md#2",
+          "text": "Starter CRM: USD 49 per month for up to 5 users. Includes contact management, lead tracking and basic reporting. No API integration.",
+          "score": 0.6244
+        },
+        {
+          "source": "products.md#4",
+          "text": "Enterprise CRM: USD 499 per month for up to 100 users. Includes all Growth features plus role-based access, API integrations and priority support.",
+          "score": 0.6215
+        },
+        {
+          "source": "products.md#5",
+          "text": "A 14-day trial is available for Starter and Growth. Enterprise customers can request a product demonstration. No annual discount is specified in this demo catalog.",
+          "score": 0.6064
+        }
+      ]
+    },
+    {
+      "question": "Is a guaranteed support response time documented?",
+      "patterns": [
+        "not|no|unspecified|cannot|isn.t"
+      ],
+      "models": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "answer": "No, a guaranteed support response time is not documented. The catalog states, \"No guaranteed response time is specified\" (products.md#6).",
+          "latency_ms": 5789,
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 196,
+            "total_tokens": 226
+          },
+          "passed": true
+        },
+        {
+          "provider": "gpt-oss",
+          "model": "openai/gpt-oss-20b",
+          "answer": "No. The catalog states that Starter and Growth include email support during business hours and Enterprise includes priority support, but it explicitly notes that **no guaranteed response time is specified**【products.md#6】.",
+          "latency_ms": 608,
+          "usage": {
+            "queue_time": 0.363361854,
+            "prompt_tokens": 252,
+            "prompt_time": 0.012281854,
+            "completion_tokens": 114,
+            "completion_time": 0.123174771,
+            "total_tokens": 366,
+            "total_time": 0.135456625,
+            "completion_tokens_details": {
+              "reasoning_tokens": 64
+            }
+          },
+          "passed": true
+        },
+        {
+          "provider": "qwen",
+          "model": "qwen/qwen3.8-27b",
+          "answer": "No, a guaranteed support response time is not documented. The evidence states that \"No guaranteed response time is specified\" for the Starter, Growth, and Enterprise support tiers (products.md#6).",
+          "latency_ms": 369,
+          "usage": {
+            "queue_time": 0.049246532,
+            "prompt_tokens": 208,
+            "prompt_time": 0.021036896,
+            "completion_tokens": 40,
+            "completion_time": 0.08772113,
+            "total_tokens": 248,
+            "total_time": 0.108758026
+          },
+          "passed": true
+        }
+      ],
+      "ensemble": {
+        "answer": "Based on the provided evidence, no, a guaranteed support response time is not documented. The evidence explicitly states, \"No guaranteed response time is specified.\"",
+        "passed": true,
+        "latency_ms": 7224,
+        "usage": {
+          "completion_tokens": 30,
+          "prompt_tokens": 335,
+          "total_tokens": 365
+        }
+      },
+      "sources": [
+        {
+          "source": "products.md#6",
+          "text": "Support: Starter and Growth include email support during business hours. Enterprise includes priority support. No guaranteed response time is specified.",
+          "score": 0.724
+        },
+        {
+          "source": "products.md#5",
+          "text": "A 14-day trial is available for Starter and Growth. Enterprise customers can request a product demonstration. No annual discount is specified in this demo catalog.",
+          "score": 0.5672
+        },
+        {
+          "source": "products.md#4",
+          "text": "Enterprise CRM: USD 499 per month for up to 100 users. Includes all Growth features plus role-based access, API integrations and priority support.",
+          "score": 0.5578
+        }
+      ]
+    },
+    {
+      "question": "Which plan includes API integrations?",
+      "patterns": [
+        "enterprise"
+      ],
+      "models": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "answer": "Based on the provided catalogue, the Enterprise CRM plan includes API integrations (`products.md#4`). \n\nThe documentation does not mention API integrations for the Starter CRM plan (it explicitly notes \"No API integration\") (`products.md#2`), and information regarding API integrations for the Growth plan is not documented in the provided evidence.",
+          "latency_ms": 2953,
+          "usage": {
+            "completion_tokens": 67,
+            "prompt_tokens": 193,
+            "total_tokens": 260
+          },
+          "passed": true
+        },
+        {
+          "provider": "gpt-oss",
+          "model": "openai/gpt-oss-20b",
+          "answer": "The **Enterprise CRM** plan includes API integrations【products.md#4】.",
+          "latency_ms": 692,
+          "usage": {
+            "queue_time": 0.368526889,
+            "prompt_tokens": 250,
+            "prompt_time": 0.012159329,
+            "completion_tokens": 119,
+            "completion_time": 0.130065383,
+            "total_tokens": 369,
+            "total_time": 0.142224712,
+            "completion_tokens_details": {
+              "reasoning_tokens": 94
+            }
+          },
+          "passed": true
+        },
+        {
+          "provider": "qwen",
+          "model": "qwen/qwen3.8-27b",
+          "answer": "API integrations are included in the **Enterprise** plan.\n\n*   **Enterprise CRM**: Includes \"API integrations\" among its features. (Source: products.md#4)\n*   **Starter CRM**: Explicitly states \"No API integration.\" (Source: products.md#2)\n*   **Growth Plan**: The provided evidence does not explicitly list the features of the Growth plan, only noting that Enterprise includes \"all Growth features.\" Therefore, it is not documented whether the Growth plan itself includes API integrations. (Source: products.md#4, products.md#2)",
+          "latency_ms": 686,
+          "usage": {
+            "queue_time": 0.056191604,
+            "prompt_tokens": 208,
+            "prompt_time": 0.021118065,
+            "completion_tokens": 123,
+            "completion_time": 0.462212022,
+            "total_tokens": 331,
+            "total_time": 0.483330087
+          },
+          "passed": true
+        }
+      ],
+      "ensemble": {
+        "answer": "Based on the provided evidence, the **Enterprise CRM** plan includes API integrations (`products.md#4`).",
+        "passed": true,
+        "latency_ms": 9809,
+        "usage": {
+          "completion_tokens": 22,
+          "prompt_tokens": 427,
+          "total_tokens": 449
+        }
+      },
+      "sources": [
+        {
+          "source": "products.md#6",
+          "text": "Support: Starter and Growth include email support during business hours. Enterprise includes priority support. No guaranteed response time is specified.",
+          "score": 0.6224
+        },
+        {
+          "source": "products.md#2",
+          "text": "Starter CRM: USD 49 per month for up to 5 users. Includes contact management, lead tracking and basic reporting. No API integration.",
+          "score": 0.5992
+        },
+        {
+          "source": "products.md#4",
+          "text": "Enterprise CRM: USD 499 per month for up to 100 users. Includes all Growth features plus role-based access, API integrations and priority support.",
+          "score": 0.5901
+        }
+      ]
+    }
+  ]
+}
